@@ -1,0 +1,6 @@
+{
+  "name": "Med_Xray - Medical Image AI Diagnostic Platform",
+  "description": "Multimodal medical image diagnostic AI platform with ROCOv2 models (ViT, ResNet-50, Simple CNN, Text-Image Fusion), CUI concept mapping, and training evaluation suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
