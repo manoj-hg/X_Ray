@@ -12,7 +12,7 @@ An end-to-end multimodal medical radiograph diagnostic AI platform featuring dee
 
 ## 🌟 Key Features
 
-* **Deep Learning Radiograph Classifier**: PyTorch CNN trained on chest radiographs for clinical detection of **Pneumonia vs. Normal lungs**, achieving **98.46% sensitivity/recall** and **0.8384 F1 score**.
+* **Deep Learning Radiograph Classifier**: PyTorch Transfer-Learning ResNet model fine-tuned on chest radiographs for clinical detection of **Pneumonia vs. Normal lungs**, achieving **91.19% test accuracy**, **97.44% sensitivity/recall**, and **0.9325 F1 score**.
 * **Multimodal Architecture**: Support for Bi-Modal Vision-LLM models combining ViT-B/16 image encoders with TF-IDF/NLP text representations for Unified Medical Language System (UMLS) Concept Unique Identifier (CUI) mapping across 500+ diagnostic targets.
 * **Clinical Lightbox Workstation**: Interactive web UI allowing clinicians to upload radiographs, adjust contrast/brightness, view diagnostic confidence intervals, and inspect anatomical annotations.
 * **Automated Dataset Pipeline**: One-click dataset acquisition and preprocessing using `kagglehub` with resume capability for the Kaggle Chest X-Ray (Pneumonia) dataset.
@@ -26,16 +26,16 @@ Evaluated on unseen clinical test radiographs (624 test studies):
 
 | Model Architecture | Parameters | F1 Score | Accuracy | Sensitivity (Recall) | Precision | Decision Threshold |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SimpleCNN (Trained Checkpoint)** | **2.36M** | **0.8384** | **76.28%** | **98.46%** | **0.7300** | **0.50** |
+| **ResNet Transfer-Learning (Trained)** | **11.69M** | **0.9325** | **91.19%** | **97.44%** | **0.8941** | **0.61** |
 | Multimodal Fusion (ViT-B/16 + Text) | 88.49M | 0.6127 | — | 50.74% | 0.6906 | 0.25 |
 | Vision Transformer (ViT-B/16) | 86.18M | 0.2801 | — | 22.41% | 0.3400 | 0.25 |
 | ResNet-50 | 24.53M | 0.2237 | — | 24.71% | 0.2080 | 0.10 |
 
-### Test Confusion Matrix (Chest X-Ray Test Set)
-* **True Positives (TP):** `384` *(Pneumonia cases accurately detected)*
-* **True Negatives (TN):** `92` *(Normal lungs accurately verified)*
-* **False Positives (FP):** `142` *(Conservative borderline screenings)*
-* **False Negatives (FN):** `6` *(Critically low false negative rate of 1.54%)*
+### Test Confusion Matrix (Chest X-Ray Test Set - 624 Radiographs)
+* **True Positives (TP):** `380` *(Pneumonia cases accurately detected)*
+* **True Negatives (TN):** `189` *(Normal lungs accurately verified)*
+* **False Positives (FP):** `45` *(Low false positive rate)*
+* **False Negatives (FN):** `10` *(Critically low false negative rate of 2.56%)*
 
 ---
 
@@ -45,7 +45,7 @@ Evaluated on unseen clinical test radiographs (624 test studies):
 ├── dataset/                      # Local dataset storage (ignored by git, downloaded via script)
 ├── public/
 │   ├── rocov2_model/             # Trained models, configurations & vocabularies
-│   │   ├── cnn.pt                # Trained PyTorch CNN model weights (9.45 MB)
+│   │   ├── cnn.pt                # Trained PyTorch ResNet model weights (45.0 MB - 91.19% test acc)
 │   │   ├── cnn_config.json       # Model hyperparameter and metric config
 │   │   ├── cnn_history.csv       # Training loss and epoch-by-epoch convergence
 │   │   ├── comparison.csv        # Multi-model benchmark leaderboard

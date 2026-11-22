@@ -5,15 +5,15 @@
     "NORMAL",
     "PNEUMONIA"
   ],
-  "threshold": 0.5,
+  "threshold": 0.61,
   "test_metrics": {
-    "accuracy": 0.7628,
-    "f1_score": 0.8384,
-    "precision": 0.73,
-    "recall": 0.9846,
-    "tn": 92,
-    "fp": 142,
-    "fn": 6,
-    "tp": 384
+    "accuracy": 0.9119,
+    "f1_score": 0.9325,
+    "precision": 0.8941,
+    "recall": 0.9744,
+    "tn": 189,
+    "fp": 45,
+    "fn": 10,
+    "tp": 380
   }
 }
