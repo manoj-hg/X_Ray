@@ -1,5 +1,13 @@
 [
   {
+    "cui": "C0032285",
+    "name": "Pneumonia",
+    "tn": 92,
+    "fp": 142,
+    "fn": 6,
+    "tp": 384
+  },
+  {
     "cui": "C0040405",
     "name": "X-Ray Computed Tomography",
     "tn": 106,

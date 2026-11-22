@@ -1,12 +1,19 @@
 {
   "model": "cnn",
-  "threshold": 0.2,
-  "num_labels": 500,
-  "text_dim": 4000,
+  "num_labels": 2,
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "threshold": 0.5,
   "test_metrics": {
-    "f1_samples": 0.3713,
-    "f1_micro": 0.3369,
-    "precision_micro": 0.4051,
-    "recall_micro": 0.2883
+    "accuracy": 0.7628,
+    "f1_score": 0.8384,
+    "precision": 0.73,
+    "recall": 0.9846,
+    "tn": 92,
+    "fp": 142,
+    "fn": 6,
+    "tp": 384
   }
 }
