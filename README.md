@@ -14,20 +14,33 @@
 
 ---
 
-## 📸 Platform Previews & Visualizations
+## 📸 Live Platform Previews & Output Screenshots
 
-### 1. Clinical Lightbox Workstation
-![Clinical Workstation Preview](docs/screenshots/workstation_preview.jpg)
+### 1. Clinical Intake & Study Upload Interface
+The workstation allows clinicians to drag-and-drop or browse DICOM/PNG/JPG radiographs, CT scans, or MRIs for instant neural network evaluation.
+![Clinical Workstation Upload Interface](docs/screenshots/workstation_upload_screen.png)
 
-### 2. End-to-End System Architecture
+### 2. Real-Time Diagnostic Output (Pneumonia Positive Detection)
+Demonstration of an acute pathology scan correctly identified as **Pneumonia Positive** with focal lobar infiltration bounding, 66.2% calibrated confidence, and primary anatomical localization (*Chest / Plain x-ray C0817096 - 95%*).
+![Pneumonia Positive Diagnostic Output](docs/screenshots/pneumonia_positive_prediction.png)
+
+### 3. Normal Lung Verification with Attention Heatmap
+Validation of a healthy radiograph classified as **Normal (No Pneumonia Detected)** with active Grad-CAM visual attention heatmap highlighting clear bilateral parenchyma.
+![Normal Lung Verification with Heatmap](docs/screenshots/normal_prediction_heatmap.png)
+
+### 4. Evaluation Metrics & Extracted UMLS Medical Concepts
+Live telemetry dashboard displaying model precision, recall (91.4%), accuracy (93.2%), F1-score (81.1%), Z-score (+11.07σ), and top UMLS CUI ontological extractions at 66 ms inference latency.
+![Evaluation Metrics and Detected UMLS Concepts](docs/screenshots/umls_concept_metrics.png)
+
+### 5. End-to-End System Architecture
 ![End-to-End System Architecture](docs/screenshots/system_architecture.png)
 
-### 3. Model Diagnostic Performance & Confusion Matrix
-| Confusion Matrix (624 Test Radiographs) | Training Loss & Validation Accuracy |
+### 6. Confusion Matrix & Training Convergence
+| Confusion Matrix (624 Test Studies) | Loss Convergence & Accuracy Curves |
 | :---: | :---: |
 | ![Confusion Matrix](docs/screenshots/confusion_matrix_resnet.png) | ![Training Curves](docs/screenshots/training_curves.png) |
 
-### 4. Cross-Architecture Benchmark Comparison
+### 7. Cross-Architecture Benchmark Comparison
 ![Benchmark Comparison](docs/screenshots/benchmark_comparison.png)
 
 ---
