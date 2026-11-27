@@ -1,9 +1,13 @@
 # Project Technical Analysis & Academic Research Synthesis
 
 **Project:** Med_Xray - Multimodal Medical Radiograph AI Diagnostic Platform  
-**Author:** Manoj H. G.  
-**Affiliation:** Department of Computer Science and Engineering  
-**Contact:** manojhg321@gmail.com  
+**Authors:**
+1. 1Vineetha B (`1vineetha.b@presidencyuniversity.in`) - Assistant Professor / Faculty Guide
+2. Manoj H G (`MANOJ.20241CSE0842@presidencyuniversity.in`)
+3. Chinmay J C (`CHINMAY.20241CSE0841@presidencyuniversity.in`)
+4. Akash N B (`AKASH.20241CSE0828@presidencyuniversity.in`)
+5. Hitesh L (`HITESH.20241CSE0821@presidencyuniversity.in`)  
+**Affiliation:** School of Computer Science and Engineering, Presidency University, Bangalore, India  
 **Target Venue:** IEEE Conference / Journal Submission Format  
 
 ---

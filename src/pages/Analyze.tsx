@@ -78,6 +78,22 @@ export default function Analyze({ onGoToBenchmarks }: AnalyzeProps) {
 
   const sampleLibrary = [
     {
+      id: "chest_xray_pneumonia",
+      title: "🫁 Pneumonia Scan",
+      sub: "Acute Consolidation (Positive)",
+      url: "/samples/chest_xray_pneumonia.jpg",
+      caption: "Frontal chest radiograph demonstrating marked focal parenchymal consolidation in the right pulmonary field consistent with acute pneumonia.",
+      modality: "Chest Radiography (PA)",
+    },
+    {
+      id: "chest_xray_normal",
+      title: "🫁 Normal Chest X-Ray",
+      sub: "Clear Lungs (Negative)",
+      url: "/samples/chest_xray_normal.jpg",
+      caption: "Standard posteroanterior (PA) chest radiograph showing clear bilateral pulmonary parenchyma, sharp costophrenic angles, normal cardiac contours, and intact bony thorax.",
+      modality: "Chest Radiography (PA)",
+    },
+    {
       id: "ROCOv2_2023_test_000001",
       title: "🫁 Thoracic CT",
       sub: "Ascending Aorta Aneurysm",
@@ -581,6 +597,50 @@ export default function Analyze({ onGoToBenchmarks }: AnalyzeProps) {
                     </span>
                   </div>
                 </div>
+
+                {/* Dedicated High-Impact Pneumonia Diagnostic Result Card */}
+                {result.pneumoniaStatus && (
+                  <div
+                    className={`rounded-xl border p-4 shadow-lg relative overflow-hidden transition-all ${
+                      result.pneumoniaStatus.detected
+                        ? "border-rose-500/60 bg-gradient-to-br from-rose-950/70 via-[#18090f] to-[#0b0f19]"
+                        : "border-emerald-500/60 bg-gradient-to-br from-emerald-950/70 via-[#061713] to-[#0b0f19]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-1">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase ${
+                            result.pneumoniaStatus.detected
+                              ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                              : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                          }`}
+                        >
+                          {result.pneumoniaStatus.detected ? "⚠️ PATHOLOGY POSITIVE" : "✅ NORMAL / HEALTHY (NEGATIVE)"}
+                        </span>
+                        <h4 className="text-lg font-bold text-white font-['Outfit']">
+                          {result.pneumoniaStatus.classification}
+                        </h4>
+                        <p className="text-[11px] font-mono text-slate-300">
+                          Severity: <strong className="text-white">{result.pneumoniaStatus.severity}</strong> · Threshold: {(result.pneumoniaStatus.threshold * 100).toFixed(0)}%
+                        </p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span
+                          className={`text-2xl font-black font-mono ${
+                            result.pneumoniaStatus.detected ? "text-rose-400" : "text-emerald-400"
+                          }`}
+                        >
+                          {result.pneumoniaStatus.confidence}%
+                        </span>
+                        <span className="block text-[10px] text-slate-400 font-medium">Confidence</span>
+                      </div>
+                    </div>
+                    <div className="mt-2.5 pt-2 border-t border-white/10 text-xs text-slate-200">
+                      {result.pneumoniaStatus.diagnosticSummary}
+                    </div>
+                  </div>
+                )}
 
                 {/* Primary AI Caption */}
                 <div className="space-y-1 bg-slate-950/80 p-3 rounded-lg border border-white/10">

@@ -39,6 +39,20 @@ export default function LightboxWorkstation({
   // Curated quick samples for immediate 1-click test
   const samples = [
     {
+      id: "chest_xray_pneumonia",
+      title: "🫁 Pneumonia Scan",
+      subtitle: "Acute Consolidation (Positive)",
+      image: "/samples/chest_xray_pneumonia.jpg",
+      caption: "Frontal chest radiograph demonstrating dense focal parenchymal consolidation and airspace disease in the pulmonary field, consistent with acute pneumonia.",
+    },
+    {
+      id: "chest_xray_normal",
+      title: "🫁 Normal Chest X-Ray",
+      subtitle: "Clear Lungs (Negative)",
+      image: "/samples/chest_xray_normal.jpg",
+      caption: "Standard posteroanterior (PA) chest radiograph showing clear bilateral pulmonary parenchyma, sharp costophrenic angles, normal cardiac contours, and intact bony thorax.",
+    },
+    {
       id: "chest_xray_clinical",
       title: "Chest X-Ray (PA)",
       subtitle: "Pulmonary & Cardiac",
@@ -435,6 +449,83 @@ ${result.recommendation.nextStep}`;
               ) : result ? (
                 /* Final Prediction Cards */
                 <div className="space-y-4">
+                  {/* Dedicated High-Impact Pneumonia Diagnostic Result Card */}
+                  {result.pneumoniaStatus && (
+                    <div
+                      className={`rounded-2xl border p-5 shadow-xl relative overflow-hidden transition-all ${
+                        result.pneumoniaStatus.detected
+                          ? "border-rose-500/60 bg-gradient-to-br from-rose-950/70 via-[#18090f] to-[#0b0f19] shadow-rose-950/40"
+                          : "border-emerald-500/60 bg-gradient-to-br from-emerald-950/70 via-[#061713] to-[#0b0f19] shadow-emerald-950/40"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase ${
+                                result.pneumoniaStatus.detected
+                                  ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                                  : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                              }`}
+                            >
+                              {result.pneumoniaStatus.detected ? "⚠️ PATHOLOGY POSITIVE" : "✅ HEALTHY / NEGATIVE"}
+                            </span>
+                            <span className="text-[11px] font-mono text-slate-400">
+                              ResNet18 Calibrated Diagnostic
+                            </span>
+                          </div>
+
+                          <h3 className="text-xl sm:text-2xl font-black text-white font-['Outfit'] tracking-tight pt-0.5">
+                            {result.pneumoniaStatus.classification}
+                          </h3>
+
+                          <p className="text-xs font-mono text-slate-300">
+                            Severity: <strong className="text-white">{result.pneumoniaStatus.severity}</strong> · Threshold: {(result.pneumoniaStatus.threshold * 100).toFixed(0)}%
+                          </p>
+                        </div>
+
+                        <div className="text-right shrink-0">
+                          <span
+                            className={`text-3xl sm:text-4xl font-black font-mono tracking-tight ${
+                              result.pneumoniaStatus.detected ? "text-rose-400" : "text-emerald-400"
+                            }`}
+                          >
+                            {result.pneumoniaStatus.confidence}%
+                          </span>
+                          <span className="block text-[10px] text-slate-400 font-medium">Confidence Score</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-3.5 pt-3 border-t border-white/10 space-y-2">
+                        {/* Probability Distribution Bar */}
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-[11px] font-mono text-slate-300">
+                            <span className={result.pneumoniaStatus.detected ? "text-rose-400 font-bold" : "text-slate-400"}>
+                              Pneumonia Probability: {(result.pneumoniaStatus.pneumoniaProb * 100).toFixed(1)}%
+                            </span>
+                            <span className={!result.pneumoniaStatus.detected ? "text-emerald-400 font-bold" : "text-slate-400"}>
+                              Normal Probability: {(result.pneumoniaStatus.normalProb * 100).toFixed(1)}%
+                            </span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
+                            <div
+                              className="bg-rose-500 transition-all duration-700"
+                              style={{ width: `${Math.round(result.pneumoniaStatus.pneumoniaProb * 100)}%` }}
+                            />
+                            <div
+                              className="bg-emerald-500 transition-all duration-700"
+                              style={{ width: `${Math.round(result.pneumoniaStatus.normalProb * 100)}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-slate-200 leading-relaxed pt-1">
+                          {result.pneumoniaStatus.diagnosticSummary}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Primary Hero Finding Card */}
                   <div className="rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-950/40 via-[#0b0f19] to-[#0b0f19] p-5 shadow-lg relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />

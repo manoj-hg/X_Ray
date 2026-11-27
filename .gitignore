@@ -10,3 +10,5 @@ __pycache__/
 *.py[cod]
 dataset/
 .cache/
+*.b64
+tmp_*

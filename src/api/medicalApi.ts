@@ -14,6 +14,22 @@ export interface OutputMetrics {
   accuracy: number;
 }
 
+export interface PneumoniaStatus {
+  status: string;
+  isPneumonia: boolean;
+  condition: "PNEUMONIA" | "NORMAL";
+  classification: string;
+  pneumoniaProb: number;
+  normalProb: number;
+  confidence: number;
+  threshold: number;
+  severity: string;
+  cui: string;
+  cuiName: string;
+  diagnosticSummary: string;
+  latencyMs: number;
+}
+
 export interface PredictResponse {
   model: string;
   latencyMs: number;
@@ -21,6 +37,7 @@ export interface PredictResponse {
   rawOutput: string;
   caption?: string;
   metrics?: OutputMetrics;
+  pneumoniaStatus?: PneumoniaStatus;
 }
 
 export interface MedicalAnalysisResult {
@@ -40,6 +57,7 @@ export interface MedicalAnalysisResult {
   };
   model: string;
   latencyMs: number;
+  pneumoniaStatus?: PneumoniaStatus;
 }
 
 export interface ImageFeatures {
@@ -103,7 +121,21 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
-function getRecommendation(concepts: string[]) {
+function getRecommendation(concepts: string[], pneumoniaStatus?: PneumoniaStatus) {
+  if (pneumoniaStatus?.isPneumonia) {
+    return {
+      specialist: "Pulmonologist / Acute Thoracic Care Unit",
+      nextStep:
+        "Urgent clinical correlation is strongly indicated. Confirm with complete blood count (leukocytosis), sputum culture, SpO2 pulse oximetry, and follow-up high-resolution imaging.",
+      actions: [
+        "Prompt evaluation by a pulmonologist or emergency department physician.",
+        "Assess pulse oximetry (SpO2) and monitor for dyspnea or fever.",
+        "Consider appropriate empiric antimicrobial or supportive therapy under direct medical supervision.",
+      ],
+      urgency: "HIGH - Prompt Medical Evaluation Advised",
+    };
+  }
+
   const conceptsLower = concepts.map((c) => c.toLowerCase()).join(" ");
 
   if (
@@ -580,7 +612,7 @@ export async function analyzeMedicalImage(
       ? `Radiograph analysis identified: ${topNames.join(", ")}. Evaluated using ${data.model.toUpperCase()} with ${data.predictions.length} concept${data.predictions.length !== 1 ? "s" : ""} detected.`
       : "Medical image analyzed. No acute high-confidence abnormalities detected.");
 
-  const recommendation = getRecommendation(concepts);
+  const recommendation = getRecommendation(concepts, data.pneumoniaStatus);
   const metrics = data.metrics || computeFallbackMetrics(data.predictions, data.model);
 
   return {
@@ -591,6 +623,7 @@ export async function analyzeMedicalImage(
     recommendation,
     model: data.model,
     latencyMs: data.latencyMs,
+    pneumoniaStatus: data.pneumoniaStatus,
   };
 }
 
